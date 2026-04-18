@@ -29,13 +29,18 @@ export function IssueEditorPage({ mode }: Props) {
 
   if (mode === 'edit' && id) {
     if (issueQuery.isLoading) {
-      return <p className="text-sm text-slate-600">Loading issue…</p>;
+      return (
+        <div className="surface-panel flex items-center gap-3 p-6 text-sm text-slate-500">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
+          Loading issue…
+        </div>
+      );
     }
     if (issueQuery.isError || !issueQuery.data) {
       return (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+        <div className="surface-panel border-rose-200/80 bg-rose-50/90 p-5 text-sm text-rose-900">
           Unable to load this issue.{' '}
-          <Link className="font-semibold underline" to="/issues">
+          <Link className="font-semibold text-rose-950 underline decoration-rose-900/30 underline-offset-2" to="/issues">
             Back to list
           </Link>
         </div>
@@ -48,15 +53,12 @@ export function IssueEditorPage({ mode }: Props) {
           title="Edit issue"
           subtitle={issue.title}
           actions={
-            <Link
-              to={`/issues/${issue.id}`}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
-            >
+            <Link to={`/issues/${issue.id}`} className="btn-secondary">
               Cancel
             </Link>
           }
         />
-        <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+        <div className="surface-card">
           <IssueForm
             key={issue.id}
             initial={issueToFormValues(issue)}
@@ -80,15 +82,12 @@ export function IssueEditorPage({ mode }: Props) {
         title="New issue"
         subtitle="Capture the basics. You can refine details later."
         actions={
-          <Link
-            to="/issues"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
-          >
+          <Link to="/issues" className="btn-secondary">
             Cancel
           </Link>
         }
       />
-      <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+      <div className="surface-card">
         <IssueForm
           initial={emptyValues}
           submitLabel="Create issue"

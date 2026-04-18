@@ -35,38 +35,38 @@ export function IssueForm({ initial, submitLabel, onSubmit }: Props) {
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
+    <form className="space-y-7" onSubmit={handleSubmit}>
       <div>
-        <label className="block text-sm font-medium text-slate-700" htmlFor="title">
+        <label className="field-label" htmlFor="title">
           Title
         </label>
         <input
           id="title"
-          className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none ring-indigo-200 focus:border-indigo-500 focus:ring-4"
+          className="control mt-2"
           value={values.title}
           onChange={(e) => setValues((v) => ({ ...v, title: e.target.value }))}
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700" htmlFor="description">
+        <label className="field-label" htmlFor="description">
           Description
         </label>
         <textarea
           id="description"
           rows={6}
-          className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none ring-indigo-200 focus:border-indigo-500 focus:ring-4"
+          className="control mt-2 min-h-[140px] resize-y"
           value={values.description}
           onChange={(e) => setValues((v) => ({ ...v, description: e.target.value }))}
         />
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-3">
         <div>
-          <label className="block text-sm font-medium text-slate-700" htmlFor="status">
+          <label className="field-label" htmlFor="status">
             Status
           </label>
           <select
             id="status"
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select mt-2"
             value={values.status}
             onChange={(e) => setValues((v) => ({ ...v, status: e.target.value as IssueStatus }))}
           >
@@ -78,12 +78,12 @@ export function IssueForm({ initial, submitLabel, onSubmit }: Props) {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700" htmlFor="priority">
+          <label className="field-label" htmlFor="priority">
             Priority
           </label>
           <select
             id="priority"
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select mt-2"
             value={values.priority}
             onChange={(e) => setValues((v) => ({ ...v, priority: e.target.value as IssuePriority }))}
           >
@@ -95,12 +95,12 @@ export function IssueForm({ initial, submitLabel, onSubmit }: Props) {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700" htmlFor="severity">
+          <label className="field-label" htmlFor="severity">
             Severity
           </label>
           <select
             id="severity"
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select mt-2"
             value={values.severity}
             onChange={(e) => setValues((v) => ({ ...v, severity: e.target.value as IssueSeverity }))}
           >
@@ -112,12 +112,10 @@ export function IssueForm({ initial, submitLabel, onSubmit }: Props) {
           </select>
         </div>
       </div>
-      {error ? <p className="text-sm text-rose-700">{error}</p> : null}
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-      >
+      {error ? (
+        <p className="rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-2 text-sm text-rose-800">{error}</p>
+      ) : null}
+      <button type="submit" disabled={loading} className="btn-primary">
         {loading ? 'Saving…' : submitLabel}
       </button>
     </form>

@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --color-surface: oklch(0.99 0.002 250);
-  --color-surface-muted: oklch(0.96 0.01 250);
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --color-surface: oklch(0.985 0.004 260);
+  --color-surface-muted: oklch(0.955 0.012 260);
   --color-ink: oklch(0.22 0.04 260);
   --color-ink-muted: oklch(0.45 0.03 260);
-  --color-accent: oklch(0.55 0.2 260);
+  --color-accent: oklch(0.52 0.19 270);
   --color-accent-foreground: oklch(0.99 0 0);
 }
 
@@ -19,6 +19,58 @@ body,
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--color-surface);
   color: var(--color-ink);
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -30%, oklch(0.72 0.17 270 / 0.14), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 0%, oklch(0.75 0.12 240 / 0.08), transparent 45%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, oklch(0.78 0.08 200 / 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: oklch(0.88 0.08 270);
+  color: oklch(0.2 0.05 270);
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-sm shadow-slate-900/5 backdrop-blur-sm;
+  }
+
+  .surface-panel {
+    @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/5 backdrop-blur-sm;
+  }
+
+  .field-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  .control {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-inner shadow-slate-900/[0.03] outline-none transition-[border-color,box-shadow,background-color] placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15;
+  }
+
+  .control-select {
+    @apply w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-900 shadow-inner shadow-slate-900/[0.03] outline-none transition-[border-color,box-shadow,background-color] hover:bg-white focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/15;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-900/20 transition-[transform,box-shadow,background-color] hover:bg-indigo-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm shadow-slate-900/5 transition-[transform,background-color,border-color] hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-4 py-2.5 text-sm font-medium text-slate-600 shadow-none transition-[transform,background-color,color] hover:bg-slate-100/80 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200/90 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-800 shadow-none transition-[transform,background-color] hover:bg-rose-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-900 shadow-none transition-[transform,background-color] hover:bg-emerald-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
 }

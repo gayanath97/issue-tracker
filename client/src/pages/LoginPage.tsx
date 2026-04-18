@@ -31,12 +31,14 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center px-4 py-16">
-      <div className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-        <h1 className="text-xl font-semibold text-slate-900">Sign in</h1>
-        <p className="mt-2 text-sm text-slate-600">Use your email and password to access your issues.</p>
-        <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+      <div className="surface-card p-8 sm:p-10">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Sign in</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-500">
+          Use your email and password to access your issues.
+        </p>
+        <form className="mt-8 space-y-5" onSubmit={onSubmit}>
           <div>
-            <label className="block text-sm font-medium text-slate-700" htmlFor="email">
+            <label className="field-label" htmlFor="email">
               Email
             </label>
             <input
@@ -45,13 +47,13 @@ export function LoginPage() {
               type="email"
               autoComplete="email"
               required
-              className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none ring-indigo-200 focus:border-indigo-500 focus:ring-4"
+              className="control mt-2"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700" htmlFor="password">
+            <label className="field-label" htmlFor="password">
               Password
             </label>
             <input
@@ -60,23 +62,21 @@ export function LoginPage() {
               type="password"
               autoComplete="current-password"
               required
-              className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none ring-indigo-200 focus:border-indigo-500 focus:ring-4"
+              className="control mt-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          {error ? <p className="text-sm text-rose-700">{error}</p> : null}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-          >
+          {error ? (
+            <p className="rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-2 text-sm text-rose-800">{error}</p>
+          ) : null}
+          <button type="submit" disabled={loading} className="btn-primary w-full">
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-8 text-center text-sm text-slate-500">
           No account?{' '}
-          <Link className="font-semibold text-indigo-700 hover:text-indigo-800" to="/register">
+          <Link className="font-semibold text-indigo-600 underline decoration-indigo-600/30 underline-offset-2 hover:text-indigo-700" to="/register">
             Create one
           </Link>
         </p>

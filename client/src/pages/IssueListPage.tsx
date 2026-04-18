@@ -59,9 +59,16 @@ function IssueListBody({
 
   return (
     <>
-      {issuesQuery.isLoading ? <p className="text-sm text-slate-600">Loading issues…</p> : null}
+      {issuesQuery.isLoading ? (
+        <div className="surface-panel flex items-center gap-3 p-6 text-sm text-slate-500">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
+          Loading issues…
+        </div>
+      ) : null}
       {issuesQuery.isError ? (
-        <p className="text-sm text-rose-700">{(issuesQuery.error as Error).message}</p>
+        <div className="surface-panel border-rose-200/80 bg-rose-50/90 px-4 py-3 text-sm text-rose-800">
+          {(issuesQuery.error as Error).message}
+        </div>
       ) : null}
 
       {issuesQuery.data && issuesQuery.data.items.length === 0 ? (
@@ -69,10 +76,7 @@ function IssueListBody({
           title="No issues match your filters"
           description="Try clearing filters or creating a new issue to get started."
           action={
-            <Link
-              to="/issues/new"
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
+            <Link to="/issues/new" className="btn-primary">
               <Plus className="h-4 w-4" aria-hidden />
               New issue
             </Link>
@@ -81,25 +85,25 @@ function IssueListBody({
       ) : null}
 
       {issuesQuery.data && issuesQuery.data.items.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="surface-panel overflow-hidden p-0">
+          <table className="min-w-full divide-y divide-slate-100 text-sm">
+            <thead className="bg-slate-50/90 text-left text-xs font-bold uppercase tracking-wider text-slate-400">
               <tr>
-                <th className="px-4 py-3">Title</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Priority</th>
-                <th className="px-4 py-3">Severity</th>
-                <th className="px-4 py-3">Updated</th>
+                <th className="px-5 py-3.5">Title</th>
+                <th className="px-5 py-3.5">Status</th>
+                <th className="px-5 py-3.5">Priority</th>
+                <th className="px-5 py-3.5">Severity</th>
+                <th className="px-5 py-3.5">Updated</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 bg-white/80">
               {issuesQuery.data.items.map((issue) => (
                 <tr
                   key={issue.id}
                   tabIndex={0}
                   role="link"
                   aria-label={`View issue: ${issue.title}`}
-                  className="cursor-pointer hover:bg-slate-50/80 focus-visible:bg-slate-50/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-500"
+                  className="cursor-pointer transition-colors hover:bg-indigo-50/50 focus-visible:bg-indigo-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-400"
                   onClick={() => navigate(`/issues/${issue.id}`)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -108,25 +112,25 @@ function IssueListBody({
                     }
                   }}
                 >
-                  <td className="px-4 py-3">
-                    <span className="font-medium text-indigo-900">{issue.title}</span>
+                  <td className="px-5 py-4">
+                    <span className="font-semibold text-slate-900">{issue.title}</span>
                     <p className="mt-1 line-clamp-1 text-xs text-slate-500">{issue.description}</p>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <StatusBadge status={issue.status} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <PriorityBadge priority={issue.priority} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <SeverityBadge severity={issue.severity} />
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{new Date(issue.updatedAt).toLocaleString()}</td>
+                  <td className="px-5 py-4 text-xs font-medium text-slate-500">{new Date(issue.updatedAt).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <div className="border-t border-slate-100 px-4 py-4">
+          <div className="border-t border-slate-100/90 bg-slate-50/40 px-5 py-4">
             <PaginationBar
               page={issuesQuery.data.page}
               pageSize={issuesQuery.data.pageSize}
@@ -173,32 +177,21 @@ export function IssueListPage() {
   const stats = statsQuery.data;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader
         title="Issues"
         subtitle="Search, filter, and triage work items with a fast, debounced query."
         actions={
           <>
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
-              onClick={() => downloadIssuesExport('json', exportParams)}
-            >
-              <Download className="h-4 w-4" aria-hidden />
+            <button type="button" className="btn-secondary" onClick={() => downloadIssuesExport('json', exportParams)}>
+              <Download className="h-4 w-4 opacity-70" aria-hidden />
               Export JSON
             </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
-              onClick={() => downloadIssuesExport('csv', exportParams)}
-            >
-              <Download className="h-4 w-4" aria-hidden />
+            <button type="button" className="btn-secondary" onClick={() => downloadIssuesExport('csv', exportParams)}>
+              <Download className="h-4 w-4 opacity-70" aria-hidden />
               Export CSV
             </button>
-            <Link
-              to="/issues/new"
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
+            <Link to="/issues/new" className="btn-primary">
               <Plus className="h-4 w-4" aria-hidden />
               New issue
             </Link>
@@ -213,35 +206,35 @@ export function IssueListPage() {
         <StatCard label="Closed" value={stats?.closed ?? 0} loading={statsQuery.isLoading} tone="slate" />
       </section>
 
-      <section className="rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:p-6">
+      <section className="surface-panel p-5 sm:p-7">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex-1">
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor="search">
+            <label className="field-label" htmlFor="search">
               Search title
             </label>
-            <div className="relative mt-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden />
+            <div className="relative mt-2">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
               <input
                 id="search"
-                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none ring-indigo-200 focus:border-indigo-500 focus:ring-4"
+                className="control pl-10"
                 placeholder="Type to search…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
             {search !== debouncedSearch ? (
-              <p className="mt-2 text-xs text-slate-500">Waiting for you to pause typing before querying…</p>
+              <p className="mt-2 text-xs text-slate-400">Waiting for you to pause typing before querying…</p>
             ) : null}
           </div>
-          <div className="flex items-center gap-2 text-sm text-slate-600">
-            <Filter className="h-4 w-4 text-slate-400" aria-hidden />
-            <span>Filters apply instantly; search is debounced.</span>
+          <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2 text-xs text-slate-500">
+            <Filter className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden />
+            <span>Filters instant · search debounced</span>
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-4">
+        <div className="mt-5 grid gap-3 md:grid-cols-4">
           <select
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select"
             value={status}
             onChange={(e) => setStatus(e.target.value as IssueStatus | '')}
           >
@@ -252,7 +245,7 @@ export function IssueListPage() {
             <option value="closed">Closed</option>
           </select>
           <select
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select"
             value={priority}
             onChange={(e) => setPriority(e.target.value as IssuePriority | '')}
           >
@@ -263,7 +256,7 @@ export function IssueListPage() {
             <option value="urgent">Urgent</option>
           </select>
           <select
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select"
             value={severity}
             onChange={(e) => setSeverity(e.target.value as IssueSeverity | '')}
           >
@@ -274,7 +267,7 @@ export function IssueListPage() {
             <option value="critical">Critical</option>
           </select>
           <select
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            className="control-select"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortValue)}
           >
@@ -320,9 +313,11 @@ function StatCard({
           ? 'from-emerald-50 to-white ring-emerald-100'
           : 'from-slate-50 to-white ring-slate-200';
   return (
-    <div className={`rounded-2xl bg-gradient-to-br p-4 ring-1 ${toneClass}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-2 text-3xl font-semibold text-slate-900">{loading ? '—' : value}</p>
+    <div
+      className={`rounded-2xl border border-white/60 bg-gradient-to-br p-5 shadow-sm shadow-slate-900/5 ring-1 ${toneClass}`}
+    >
+      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="mt-2 text-3xl font-bold tabular-nums tracking-tight text-slate-900">{loading ? '—' : value}</p>
     </div>
   );
 }

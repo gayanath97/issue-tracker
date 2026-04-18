@@ -44,14 +44,19 @@ export function IssueDetailPage() {
   }
 
   if (issueQuery.isLoading) {
-    return <p className="text-sm text-slate-600">Loading issue…</p>;
+    return (
+      <div className="surface-panel flex items-center gap-3 p-6 text-sm text-slate-500">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
+        Loading issue…
+      </div>
+    );
   }
 
   if (issueQuery.isError || !issueQuery.data) {
     return (
-      <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+      <div className="surface-panel border-rose-200/80 bg-rose-50/90 p-5 text-sm text-rose-900">
         Issue not found.{' '}
-        <Link className="font-semibold underline" to="/issues">
+        <Link className="font-semibold text-rose-950 underline decoration-rose-900/30 underline-offset-2" to="/issues">
           Back to list
         </Link>
       </div>
@@ -68,41 +73,23 @@ export function IssueDetailPage() {
         subtitle={`Updated ${new Date(issue.updatedAt).toLocaleString()}`}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Link
-              to={`/issues/${issue.id}/edit`}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
+            <Link to={`/issues/${issue.id}/edit`} className="btn-primary">
               <Pencil className="h-4 w-4" aria-hidden />
               Edit
             </Link>
             {issue.status !== 'resolved' ? (
-              <button
-                type="button"
-                disabled={busy}
-                className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-emerald-900 ring-1 ring-emerald-200 hover:bg-emerald-50 disabled:opacity-50"
-                onClick={() => setConfirm('resolved')}
-              >
+              <button type="button" disabled={busy} className="btn-success" onClick={() => setConfirm('resolved')}>
                 <CheckCircle2 className="h-4 w-4" aria-hidden />
                 Mark resolved
               </button>
             ) : null}
             {issue.status !== 'closed' ? (
-              <button
-                type="button"
-                disabled={busy}
-                className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-900 ring-1 ring-slate-200 hover:bg-slate-50 disabled:opacity-50"
-                onClick={() => setConfirm('closed')}
-              >
+              <button type="button" disabled={busy} className="btn-secondary" onClick={() => setConfirm('closed')}>
                 <CircleSlash className="h-4 w-4" aria-hidden />
                 Mark closed
               </button>
             ) : null}
-            <button
-              type="button"
-              disabled={busy}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-900 ring-1 ring-rose-200 hover:bg-rose-50 disabled:opacity-50"
-              onClick={() => setConfirm('delete')}
-            >
+            <button type="button" disabled={busy} className="btn-danger" onClick={() => setConfirm('delete')}>
               <Trash2 className="h-4 w-4" aria-hidden />
               Delete
             </button>
@@ -111,15 +98,15 @@ export function IssueDetailPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-slate-200 lg:col-span-2">
-          <h2 className="text-sm font-semibold text-slate-900">Description</h2>
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+        <div className="surface-card space-y-4 lg:col-span-2">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Description</h2>
+          <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600">
             {issue.description?.trim() ? issue.description : 'No description provided.'}
           </p>
         </div>
-        <aside className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 className="text-sm font-semibold text-slate-900">Details</h2>
-          <dl className="space-y-3 text-sm">
+        <aside className="surface-card space-y-4">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Details</h2>
+          <dl className="space-y-4 text-sm">
             <div className="flex items-center justify-between gap-3">
               <dt className="text-slate-600">Status</dt>
               <dd>
@@ -138,9 +125,9 @@ export function IssueDetailPage() {
                 <SeverityBadge severity={issue.severity} />
               </dd>
             </div>
-            <div className="border-t border-slate-100 pt-3">
-              <dt className="text-slate-600">Created</dt>
-              <dd className="mt-1 font-medium text-slate-900">{new Date(issue.createdAt).toLocaleString()}</dd>
+            <div className="border-t border-slate-100/80 pt-4">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">Created</dt>
+              <dd className="mt-1 font-medium text-slate-800">{new Date(issue.createdAt).toLocaleString()}</dd>
             </div>
           </dl>
         </aside>

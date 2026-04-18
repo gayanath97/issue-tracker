@@ -33,7 +33,7 @@ export function StatusBadge({ status }: { status: IssueStatus }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold shadow-sm ring-1 ring-inset',
         statusStyles[status],
       )}
     >
@@ -46,7 +46,7 @@ export function PriorityBadge({ priority }: { priority: IssuePriority }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold shadow-sm ring-1 ring-inset',
         priorityStyles[priority],
       )}
     >
@@ -59,7 +59,7 @@ export function SeverityBadge({ severity }: { severity: IssueSeverity }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold shadow-sm ring-1 ring-inset',
         severityStyles[severity],
       )}
     >
